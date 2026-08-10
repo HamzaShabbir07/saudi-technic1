@@ -1,16 +1,15 @@
 import { useState } from "react";
-import { Briefcase, ChevronDown, ArrowRight, X, UploadCloud, CheckCircle2 } from "lucide-react";
-import { Reveal, Pill, HeroBackdrop } from "../components/Shared";
+import { Briefcase, ChevronDown } from "lucide-react";
+import { Reveal, Pill } from "../components/Shared";
 import { JOBS, RED, SLATE } from "../components/shared-data";
 
 export default function Careers() {
   const [openIdx, setOpenIdx] = useState(null);
-  const [applyJob, setApplyJob] = useState(null);
 
   return (
     <div className="sti-fade-page">
       <section className="relative pt-16 pb-16 overflow-hidden">
-        <HeroBackdrop />
+        
         <div className="relative max-w-4xl mx-auto px-6 lg:px-10 text-center">
           <Reveal>
             <Pill><Briefcase size={14} /> Join our team</Pill>
@@ -37,54 +36,15 @@ export default function Careers() {
               <div style={{ maxHeight: openIdx === i ? 220 : 0, overflow: "hidden", transition: "max-height 0.4s ease" }}>
                 <div className="px-6 pb-6">
                   <p className="text-[14px] leading-relaxed" style={{ color: SLATE }}>{j.desc}</p>
-                  <button onClick={() => setApplyJob(j)} className="sti-btn-primary text-white font-700 px-6 py-3 rounded-full mt-4 inline-flex items-center gap-2">
-                    Apply Now <ArrowRight size={15} />
-                  </button>
+                  <p className="text-[13px] font-700 mt-4" style={{ color: RED }}>
+                    Please send your CV to info@sti-saudi.com
+                  </p>
                 </div>
               </div>
             </div>
           </Reveal>
         ))}
       </section>
-
-      {applyJob && <ApplyModal job={applyJob} onClose={() => setApplyJob(null)} />}
-    </div>
-  );
-}
-
-function ApplyModal({ job, onClose }) {
-  const [sent, setSent] = useState(false);
-
-  return (
-    <div className="fixed inset-0 z-100 flex items-center justify-center p-6" style={{ background: "rgba(24,26,32,0.55)" }} onClick={onClose}>
-      <div className="sti-fade-page w-full max-w-md rounded-[28px] p-8 relative" style={{ background: "white" }} onClick={(e) => e.stopPropagation()}>
-        <button onClick={onClose} className="absolute top-5 right-5 p-1.5 rounded-full sti-btn-ghost"><X size={20} /></button>
-
-        {!sent ? (
-          <>
-            <h3 className="font-display font-700 text-xl mb-1">Apply — {job.title}</h3>
-            <p className="text-[13px] mb-5" style={{ color: SLATE }}>{job.loc}</p>
-
-            <div className="space-y-3">
-              <input className="w-full px-4 py-3 rounded-2xl text-[14px]" style={{ border: "1px solid rgba(24,26,32,0.15)" }} placeholder="Full name" />
-              <input className="w-full px-4 py-3 rounded-2xl text-[14px]" style={{ border: "1px solid rgba(24,26,32,0.15)" }} placeholder="Email address" />
-              <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-2xl py-8 cursor-pointer" style={{ borderColor: "rgba(232,56,79,0.3)" }}>
-                <UploadCloud size={26} style={{ color: RED }} />
-                <span className="text-[13px] font-600" style={{ color: SLATE }}>Upload your CV</span>
-              </label>
-              <button onClick={() => setSent(true)} className="sti-btn-primary w-full text-white font-700 py-3.5 rounded-2xl mt-2">Submit Application</button>
-            </div>
-          </>
-        ) : (
-          <div className="text-center py-6">
-            <div className="w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4" style={{ background: "rgba(232,56,79,0.1)" }}>
-              <CheckCircle2 size={30} style={{ color: RED }} />
-            </div>
-            <h3 className="font-display font-700 text-lg mb-2">Application submitted</h3>
-            <p className="text-[14px]" style={{ color: SLATE }}>Our HR team will review your profile and be in touch.</p>
-          </div>
-        )}
-      </div>
     </div>
   );
 }

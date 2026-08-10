@@ -1,0 +1,51 @@
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FFFDF8, #FFF8F1, #FFFDF8);
+}
+
+.hero-bg .grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#ece7df 1px, transparent 1px),
+    linear-gradient(90deg, #ece7df 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.35;
+}
+
+.hero-bg .glow {
+  position: absolute;
+  right: 15%;
+  top: 5%;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(255, 190, 70, 0.18), transparent 70%);
+  filter: blur(60px);
+}
+
+.hero-bg .filter-left {
+  position: absolute;
+  left: -40px;
+  top: 120px;
+  width: 260px;
+  opacity: 0.12;
+}
+
+.hero-bg .filter-right {
+  position: absolute;
+  right: 40px;
+  bottom: 60px;
+  width: 120px;
+  opacity: 0.1;
+}
+
+.hero-bg .pipeline {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.4;
+}

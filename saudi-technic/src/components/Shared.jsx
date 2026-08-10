@@ -130,7 +130,7 @@ export function Logo() {
       <img
         src={logo}
         alt="Saudi Technic Industries"
-        className="h-12 w-auto"
+        className="h-18 w-auto"
       />
     </div>
   );
@@ -169,6 +169,30 @@ export function HeroBackdrop() {
       />
       <div className="sti-spin-slow absolute top-10 right-10 w-24 h-24 rounded-full border-4 border-dashed opacity-20" style={{ borderColor: RED }} />
       <div className="absolute bottom-0 left-0 right-0 h-2 sti-hazard opacity-90" />
+    </div>
+  );
+}
+export function LogoBox({ name, logo, className = "", style = {} }) {
+  return (
+    <div className={className} style={style}>
+      <img src={logo} alt={name} className="max-h-10 max-w-[75%] object-contain" loading="lazy" />
+    </div>
+  );
+}
+
+// A static (non-marquee) grid version — for reuse on any page: About, Sectors, etc.
+export function LogoGrid({ items, className = "" }) {
+  return (
+    <div className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 ${className}`}>
+      {items.map((c, i) => (
+        <div
+          key={c.name + i}
+          className="h-20 rounded-2xl flex items-center justify-center px-4"
+          style={{ background: "rgba(255,255,255,0.06)" }}
+        >
+          <img src={c.logo} alt={c.name} className="max-h-10 max-w-[80%] object-contain" loading="lazy" />
+        </div>
+      ))}
     </div>
   );
 }

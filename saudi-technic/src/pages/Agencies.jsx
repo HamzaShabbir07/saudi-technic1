@@ -1,6 +1,5 @@
-import { Building2 } from "lucide-react";
 import { Reveal, SectionEyebrow } from "../components/Shared";
-import { AGENCIES, RED, RED_DARK, YELLOW_DARK, SLATE } from "../components/shared-data";
+import { AGENCIES, YELLOW_DARK, SLATE } from "../components/shared-data";
 
 export default function Agencies() {
   return (
@@ -18,13 +17,18 @@ export default function Agencies() {
           <Reveal key={a.name} delay={(i % 3) * 100}>
             <div className="sti-card p-7 h-full" style={{ background: "white", border: "1px solid rgba(24,26,32,0.06)" }}>
               <div className="flex items-center justify-between mb-5">
-                <div className="sti-icon-wrap w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${RED}, ${RED_DARK})` }}>
-                  <Building2 size={20} color="white" />
+                <div
+                  className="w-100 h-16 rounded-2xl flex items-center justify-center px-2"
+                 
+                >
+                  <img src={a.logo} alt={a.name} className="max-w-full max-h-full object-contain" />
                 </div>
-                <span className="text-[11px] font-700 px-3 py-1 rounded-full" style={{ background: "rgba(255,197,61,0.25)", color: YELLOW_DARK }}>{a.origin}</span>
+                {a.origin && (
+                  <span className="text-[11px] font-700 px-3 py-1 rounded-full" style={{ background: "rgba(255,197,61,0.25)", color: YELLOW_DARK }}>{a.origin}</span>
+                )}
               </div>
-              <h3 className="font-display font-700 text-lg mb-1.5">{a.name}</h3>
-              <p className="text-[13px]" style={{ color: SLATE }}>{a.cat}</p>
+              {/* <h3 className="font-display font-700 text-lg mb-1.5">{a.name}</h3> */}
+              {a.cat && <p className="text-[13px]" style={{ color: SLATE }}>{a.cat}</p>}
             </div>
           </Reveal>
         ))}

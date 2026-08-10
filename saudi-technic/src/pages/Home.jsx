@@ -3,74 +3,51 @@ import {
   ShieldCheck, ArrowRight, ArrowUpRight, Award, Factory, CheckCircle2,
   Users, Filter
 } from "lucide-react";
-import Particles from "@tsparticles/react";
+
 import {
-  Reveal, Counter, Pill, SectionEyebrow, HeroBackdrop, ParallaxScene
+  Reveal, Counter, Pill, SectionEyebrow, ParallaxScene, LogoBox
 } from "../components/Shared";
 import {
-  SECTORS, EXPERTISE, CLIENTS, AGENCIES, RED, RED_DARK, YELLOW, INK, SLATE, YELLOW_DARK
+  SECTORS, EXPERTISE, CLIENTS, RED, RED_DARK, YELLOW, INK, SLATE, YELLOW_DARK
 } from "../components/shared-data";
 
-// Full tsparticles options for the react wrapper (scoped to canvas)
-const particlesOptions = {
-  fullScreen: { enable: false },
-  detectRetina: true,
-  particles: {
-    number: { value: 30, density: { enable: false } },
-    color: { value: YELLOW },
-    links: { enable: true, color: RED, distance: 160, opacity: 0.6, width: 1 },
-    collisions: { enable: false },
-    size: { value: { min: 2, max: 5 }, random: { enable: true, minimumValue: 2 } },
-    move: { enable: true, speed: 0.8, random: true, direction: "none", outModes: { default: "out" } },
-    shape: { type: ["circle", "square"] },
-    opacity: { value: 1 },
-  },
-};
-
 export default function Home({ setPage }) {
-  const particlesRef = useRef(null);
+  const textBlockRef = useRef(null);
+  const statCardRef = useRef(null);
 
   return (
     <div className="sti-fade-page">
-      <section className="relative pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden">
-        <HeroBackdrop />
-        <Particles
-          id="tsparticles-home"
-          options={particlesOptions}
-          className="absolute inset-0 z-0 pointer-events-none w-full h-full"
-          init={() => {
-            /* optional: register plugins or custom shapes here if needed */
-          }}
-          loaded={(container) => {
-            particlesRef.current = container;
-          }}
-        />
+      <section className="relative pt-20 pb-16 lg:pt-24 lg:pb-32 overflow-hidden">
+  {/* <HeroBackdrop /> */}
+
         <div className="relative max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-14 items-center">
           <Reveal>
-            <Pill><ShieldCheck size={14} /> ISO-aligned quality since 1984</Pill>
-            <h1 className="font-display font-800 text-[40px] sm:text-[52px] lg:text-[58px] leading-[1.05] tracking-tight mt-5">
-              Empowering{" "}
-              <span style={{ background: `linear-gradient(90deg, ${RED}, ${YELLOW_DARK})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-                Energy
-              </span>{" "}
-              & Industrial Infrastructure Since 1984
-            </h1>
-            <p className="mt-6 text-[17px] leading-relaxed max-w-lg" style={{ color: SLATE }}>
-              STI delivers technical services, trading solutions and total filtration & separation systems to Saudi Arabia's Oil, Gas, Petrochemical, Power and Water industries.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <button onClick={() => setPage("Products")} className="sti-btn-primary text-white font-700 px-7 py-4 rounded-full inline-flex items-center gap-2">
-                Explore Products <ArrowRight size={17} />
-              </button>
-              <button onClick={() => setPage("About Us")} className="sti-btn-ghost font-700 px-7 py-4 rounded-full border-2 inline-flex items-center gap-2" style={{ borderColor: INK }}>
-                Our Services
-              </button>
+            <div ref={textBlockRef}>
+              <Pill><ShieldCheck size={14} /> ISO-aligned quality since 1984</Pill>
+              <h1 className="font-display font-800 text-[40px] sm:text-[52px] lg:text-[58px] leading-[1.05] tracking-tight mt-5">
+                Empowering{" "}
+                <span style={{ background: `linear-gradient(90deg, ${RED}, ${YELLOW_DARK})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                  Energy
+                </span>{" "}
+                & Industrial Infrastructure Since 1984
+              </h1>
+              <p className="mt-6 text-[17px] leading-relaxed max-w-lg" style={{ color: SLATE }}>
+                STI delivers technical services, trading solutions and total filtration & separation systems to Saudi Arabia's Oil, Gas, Petrochemical, Power and Water industries.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <button onClick={() => setPage("Products")} className="sti-btn-primary text-white font-700 px-7 py-4 rounded-full inline-flex items-center gap-2">
+                  Explore Products <ArrowRight size={17} />
+                </button>
+                <button onClick={() => setPage("About Us")} className="sti-btn-ghost font-700 px-7 py-4 rounded-full border-2 inline-flex items-center gap-2" style={{ borderColor: INK }}>
+                  Our Services
+                </button>
+              </div>
             </div>
           </Reveal>
 
           <Reveal delay={150}>
             <ParallaxScene>
-              <div className="relative">
+              <div className="relative" ref={statCardRef}>
                 <div className="sti-card p-8 lg:p-10" style={{ background: INK, borderRadius: 32 }}>
                   <div className="grid grid-cols-2 gap-6">
                     {[
@@ -138,16 +115,20 @@ export default function Home({ setPage }) {
         </div>
       </section>
 
-      <section className="py-16 overflow-hidden" style={{ background: INK }}>
-        <p className="text-center text-[12px] font-700 tracking-[0.2em] uppercase mb-8" style={{ color: YELLOW }}>Trusted by leading names across the region</p>
-        <div className="flex sti-marquee-track" style={{ width: "200%" }}>
-          {[...CLIENTS, ...AGENCIES.slice(0, 4), ...CLIENTS].map((c, i) => (
-            <div key={i} className="shrink-0 w-52 mx-4 h-20 rounded-2xl flex items-center justify-center" style={{ background: "rgba(255,255,255,0.06)" }}>
-              <span className="text-white font-display font-700 text-[15px] tracking-wide">{c.name}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+  <section className="py-16 overflow-hidden" style={{ background: INK }}>
+  <p className="text-center text-[12px] font-700 tracking-[0.2em] uppercase mb-8" style={{ color: YELLOW }}>Trusted by leading names across the region</p>
+  <div className="flex sti-marquee-track" style={{ width: "200%" }}>
+    {[...CLIENTS, ...CLIENTS].map((c, i) => (
+      <LogoBox
+        key={i}
+        name={c.name}
+        logo={c.logo}
+        className="shrink-0 w-52 mx-4 h-20 rounded-2xl flex items-center justify-center"
+        style={{ background: "white" }}
+      />
+    ))}
+  </div>
+</section>
 
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
