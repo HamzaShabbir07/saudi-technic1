@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, X, Loader2 } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, X, Loader2, Printer } from "lucide-react";
 import { Reveal, SectionEyebrow } from "../components/Shared";
-import { RED, YELLOW_DARK, SLATE } from "../components/shared-data";
+import { RED, YELLOW_DARK, SLATE, OFFICES } from "../components/shared-data";
 
 function SuccessAlert({ onClose }) {
   return (
@@ -34,8 +34,7 @@ export default function Contact() {
   });
 
   const infos = [
-    { icon: MapPin, label: "Address", value: "Second Industrial City, Dammam, Saudi Arabia" },
-    { icon: Phone, label: "Phone", value: "+966 13 XXX XXXX" },
+    { icon: Phone, label: "Phone", value: "+966 13 814 0326" },
     { icon: Mail, label: "Email", value: "info@sti-saudi.com" },
     { icon: Clock, label: "Business Hours", value: "Sun – Thu · 8:00 AM – 5:00 PM" },
   ];
@@ -79,13 +78,52 @@ export default function Contact() {
 
   return (
     <div className="sti-fade-page">
-      <section className="pt-16 pb-10 max-w-7xl mx-auto px-6 lg:px-10">
+      <section className="max-w-7xl mx-auto px-6 lg:px-10 pb-16">
+        <Reveal>
+          <SectionEyebrow>Locations</SectionEyebrow>
+          <h2 className="font-display font-800 text-3xl mb-10" style={{ color: RED }}>Our Offices</h2>
+        </Reveal>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {OFFICES.map((office, i) => (
+            <Reveal key={office.city} delay={i * 100}>
+              <div className="rounded-[24px] overflow-hidden h-56 mb-5">
+                <img src={office.image} alt={office.city} className="w-full h-full object-cover" />
+              </div>
+              <h3 className="font-display font-800 text-lg mb-3 tracking-wide">
+                {office.city.toUpperCase()}
+              </h3>
+              <div className="flex flex-col gap-2">
+                {office.address && (
+                  <div className="flex items-start gap-2">
+                    <MapPin size={16} style={{ color: SLATE }} className="mt-0.5 flex-shrink-0" />
+                    <p className="text-[14px]" style={{ color: SLATE }}>{office.address}</p>
+                  </div>
+                )}
+                <div className="flex items-center gap-2">
+                  <Phone size={16} style={{ color: SLATE }} className="flex-shrink-0" />
+                  <p className="text-[14px]">
+                    <span className="font-700">Tel.:</span> {office.tel}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Printer size={16} style={{ color: SLATE }} className="flex-shrink-0" />
+                  <p className="text-[14px]">
+                    <span className="font-700">Fax:</span> {office.fax}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    <section className="pt-16 pb-10 max-w-7xl mx-auto px-6 lg:px-10">
         <Reveal>
           <SectionEyebrow>Contact us</SectionEyebrow>
           <h1 className="font-display font-800 text-4xl max-w-2xl">Let's talk about your next project</h1>
         </Reveal>
       </section>
-
+      
       <section className="max-w-7xl mx-auto px-6 lg:px-10 pb-24 grid lg:grid-cols-5 gap-8">
         <Reveal className="lg:col-span-3">
           <div className="sti-card p-8" style={{ background: "white", border: "1px solid rgba(24,26,32,0.06)" }}>

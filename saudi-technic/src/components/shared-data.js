@@ -176,6 +176,30 @@ export const JOBS = [
   { title: "Technical Services Lead", loc: "Riyadh, KSA", type: "Full-time", desc: "Lead commissioning and after-sales service delivery across the Central and Eastern provinces." },
 ];
 
+export const OFFICES = [
+  {
+    city: "Khobar Head Office",
+    image: "https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?w=800&q=80",
+    address: "P.O. Box 2531, Al Khobar 31952, KSA",
+    tel: "+966 13 814 0326",
+    fax: "+966 13 858 0202",
+  },
+  {
+    city: "Riyadh Office",
+    image: "https://images.unsplash.com/photo-1578894381163-e72c17f2d45f?w=800&q=80",
+    address: "P.O.Box 58588, Riyadh 11515 Ksa",
+    tel: "+966 11 214 4545 EXT.107",
+    fax: "+966 11 227 8226 EXT.102",
+  },
+  {
+    city: "Jeddah Office",
+    image: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&q=80",
+    address: "",
+    tel: "+966 12 616 9981 EXT.113",
+    fax: "+966 12 691 2761",
+  },
+];
+
 export function useReveal() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
