@@ -224,43 +224,6 @@ export function ParallaxScene({ children }) {
         <path d="M40 340 H220 V180" stroke={RED} strokeWidth="10" strokeLinecap="round" opacity="0.1" />
       </svg>
 
-      <div style={layer(26)} className="absolute -top-6 -left-6 w-16 h-16 sti-spin-slow pointer-events-none" aria-hidden="true">
-        <svg viewBox="0 0 60 60" fill="none">
-          <circle cx="30" cy="30" r="22" stroke={YELLOW} strokeWidth="5" />
-          <circle cx="30" cy="30" r="7" fill={RED_DARK} />
-          {[0, 60, 120].map((deg) => (
-            <line key={deg} x1="30" y1="30" x2="30" y2="4" stroke={YELLOW} strokeWidth="5" strokeLinecap="round" transform={`rotate(${deg} 30 30)`} />
-          ))}
-        </svg>
-      </div>
-
-      <div style={layer(20)} className="absolute -top-4 right-2 w-14 h-14 pointer-events-none" aria-hidden="true">
-        <svg viewBox="0 0 56 56" fill="none">
-          <circle cx="28" cy="28" r="24" fill="white" stroke={RED} strokeWidth="3" />
-          <line x1="28" y1="28" x2="38" y2="18" stroke={RED_DARK} strokeWidth="3" strokeLinecap="round" />
-          <circle cx="28" cy="28" r="3" fill={INK} />
-        </svg>
-      </div>
-
-      {[
-        { top: "8%", left: "-4%", factor: 36, size: 10 },
-        { top: "92%", left: "6%", factor: 42, size: 8 },
-        { top: "78%", left: "96%", factor: 34, size: 9 },
-        { top: "18%", left: "100%", factor: 40, size: 7 },
-      ].map((b, i) => (
-        <span
-          key={i}
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            top: b.top, left: b.left, width: b.size, height: b.size,
-            background: i % 2 === 0 ? YELLOW : RED,
-            boxShadow: "0 3px 8px rgba(24,26,32,0.25)",
-            ...layer(b.factor),
-          }}
-          aria-hidden="true"
-        />
-      ))}
-
       {children}
     </div>
   );

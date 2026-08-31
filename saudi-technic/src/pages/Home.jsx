@@ -10,6 +10,7 @@ import {
 import {
   SECTORS, EXPERTISE, CLIENTS, RED, RED_DARK, YELLOW, INK, SLATE, YELLOW_DARK
 } from "../components/shared-data";
+import HeroBackground from "../components/HeroBackground";
 
 export default function Home({ setPage }) {
   const textBlockRef = useRef(null);
@@ -17,14 +18,21 @@ export default function Home({ setPage }) {
 
   return (
     <div className="sti-fade-page">
-      <section className="relative pt-20 pb-16 lg:pt-24 lg:pb-32 overflow-hidden">
-  {/* <HeroBackdrop /> */}
+      <section
+        className="relative pt-20 pb-24 lg:pt-28 lg:pb-36 overflow-hidden"
+        style={{ background: "#FAF7F0" }}
+      >
+        <HeroBackground />
 
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-14 items-center">
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[1.1fr_0.9fr] gap-14 lg:gap-10 items-center">
           <Reveal>
-            <div ref={textBlockRef}>
+            <div
+              ref={textBlockRef}
+              className="relative z-10 max-w-xl"
+              style={{ background: "#FAF7F0" }}
+            >
               <Pill><ShieldCheck size={14} /> ISO-aligned quality since 1984</Pill>
-              <h1 className="font-display font-800 text-[40px] sm:text-[52px] lg:text-[58px] leading-[1.05] tracking-tight mt-5">
+              <h1 className="font-display font-800 text-[38px] sm:text-[46px] lg:text-[50px] leading-[1.08] tracking-tight mt-5">
                 Empowering{" "}
                 <span style={{ background: `linear-gradient(90deg, ${RED}, ${YELLOW_DARK})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                   Energy
@@ -47,8 +55,8 @@ export default function Home({ setPage }) {
 
           <Reveal delay={150}>
             <ParallaxScene>
-              <div className="relative" ref={statCardRef}>
-                <div className="sti-card p-8 lg:p-10" style={{ background: INK, borderRadius: 32 }}>
+              <div className="relative z-10 pb-6 pr-2 max-w-sm ml-auto" ref={statCardRef}>
+                <div className="sti-card p-8 lg:p-9" style={{ background: INK, borderRadius: 32 }}>
                   <div className="grid grid-cols-2 gap-6">
                     {[
                       { icon: Award, val: 40, suf: "+", label: "Years of Excellence" },
@@ -68,7 +76,7 @@ export default function Home({ setPage }) {
                 </div>
 
                 <div
-                  className="sti-pulse absolute -bottom-6 -left-6 w-20 h-20 rounded-3xl flex items-center justify-center"
+                  className="absolute -bottom-6 -left-6 w-20 h-20 rounded-3xl flex items-center justify-center z-10"
                   style={{ background: YELLOW }}
                 >
                   <Filter size={30} style={{ color: INK }} />
@@ -115,20 +123,20 @@ export default function Home({ setPage }) {
         </div>
       </section>
 
-  <section className="py-16 overflow-hidden" style={{ background: INK }}>
-  <p className="text-center text-[12px] font-700 tracking-[0.2em] uppercase mb-8" style={{ color: YELLOW }}>Trusted by leading names across the region</p>
-  <div className="flex sti-marquee-track" style={{ width: "200%" }}>
-    {[...CLIENTS, ...CLIENTS].map((c, i) => (
-      <LogoBox
-        key={i}
-        name={c.name}
-        logo={c.logo}
-        className="shrink-0 w-52 mx-4 h-20 rounded-2xl flex items-center justify-center"
-        style={{ background: "white" }}
-      />
-    ))}
-  </div>
-</section>
+      <section className="py-16 overflow-hidden" style={{ background: INK }}>
+        <p className="text-center text-[12px] font-700 tracking-[0.2em] uppercase mb-8" style={{ color: YELLOW }}>Trusted by leading names across the region</p>
+        <div className="flex sti-marquee-track" style={{ width: "200%" }}>
+          {[...CLIENTS, ...CLIENTS].map((c, i) => (
+            <LogoBox
+              key={i}
+              name={c.name}
+              logo={c.logo}
+              className="shrink-0 w-52 mx-4 h-20 rounded-2xl flex items-center justify-center"
+              style={{ background: "white" }}
+            />
+          ))}
+        </div>
+      </section>
 
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
