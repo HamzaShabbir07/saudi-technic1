@@ -2,13 +2,15 @@
 
 ## Contact form email
 
-The contact form sends submissions to `techperson06@gmail.com` through the
+The contact form sends submissions to `fawzi@saudi-technic.com` by default through the
 serverless function in `api/emailsender.js`. Deploy the project on Vercel (or a
 platform that supports this API-function format) and configure these environment
 variables for the deployment:
 
 - `GMAIL_USER`: the Gmail account used to send messages
 - `GMAIL_APP_PASSWORD`: an app password for that Gmail account
+- `TO_EMAIL` (optional): overrides the default recipient, if you want to send
+  submissions elsewhere
 
 The Gmail account must have 2-Step Verification enabled to create an app
 password. Keep these credentials server-side; do not add them to client-side

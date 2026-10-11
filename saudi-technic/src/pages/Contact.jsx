@@ -35,7 +35,7 @@ export default function Contact() {
 
   const infos = [
     { icon: Phone, label: "Phone", value: "+966 13 814 0326" },
-    { icon: Mail, label: "Email", value: "info@sti-saudi.com" },
+    { icon: Mail, label: "Email", value: "fawzi@saudi-technic.com" },
     { icon: Clock, label: "Business Hours", value: "Sun – Thu · 8:00 AM – 5:00 PM" },
   ];
 

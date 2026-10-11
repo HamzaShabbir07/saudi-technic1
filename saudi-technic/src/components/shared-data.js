@@ -181,7 +181,7 @@ export const OFFICES = [
   {
     city: "Khobar Head Office",
     image: new URL("../assets/AlKhobar.jpg", import.meta.url).href,
-    address: "P.O. Box 2531, Al Khobar 31952, KSA",
+    address: "6524, 20B St. Ar Rakah Al Janubiyah Dist. Postal Code 34226 Al Khobar",
     tel: "+966 13 814 0326",
     fax: "+966 13 858 0202",
   },

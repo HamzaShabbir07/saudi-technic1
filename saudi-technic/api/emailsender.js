@@ -1,5 +1,7 @@
 import nodemailer from "nodemailer";
 
+const DEFAULT_TO_EMAIL = "fawzi@saudi-technic.com";
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -25,9 +27,11 @@ export default async function handler(req, res) {
       },
     });
 
+    const recipientEmail = process.env.TO_EMAIL || DEFAULT_TO_EMAIL;
+
     await transporter.sendMail({
       from: `"STI Website" <${process.env.GMAIL_USER}>`,
-      to: "techperson06@gmail.com",
+      to: recipientEmail,
       replyTo: email,
       subject: subject || `${inquiryType} inquiry from ${name}`,
       text: [
