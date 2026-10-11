@@ -36,6 +36,7 @@ export const PRODUCTS = [
   { name: "Membrane Separation Units", sector: "Water & Wastewater", tag: "Separation", spec: "RO/UF membrane trains · desalination ready" },
   { name: "Desalter & Dehydration Packages", sector: "Oil & Gas", tag: "Separation", spec: "Electrostatic coalescing · crude conditioning" },
   { name: "Instrumentation & Control Valves", sector: "Petrochemical & Refinery", tag: "Trading", spec: "Sourced from certified international OEMs" },
+  { name: "Pipex Italia", sector: "Oil & Gas", tag: "Trading", spec: "Seamless stainless instrumentation tubes and pipes · ASTM, EN & NACE standards" },
 
   // --- Oil & Gas ---
   { name: "F.R.I. Srl", sector: "Oil & Gas", tag: "Trading", spec: "Partner brand · valves" },
@@ -179,21 +180,21 @@ export const JOBS = [
 export const OFFICES = [
   {
     city: "Khobar Head Office",
-    image: "https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?w=800&q=80",
+    image: new URL("../assets/AlKhobar.jpg", import.meta.url).href,
     address: "P.O. Box 2531, Al Khobar 31952, KSA",
     tel: "+966 13 814 0326",
     fax: "+966 13 858 0202",
   },
   {
     city: "Riyadh Office",
-    image: "https://images.unsplash.com/photo-1578894381163-e72c17f2d45f?w=800&q=80",
+    image: new URL("../assets/riyadh.jpg", import.meta.url).href,
     address: "P.O.Box 58588, Riyadh 11515 Ksa",
     tel: "+966 11 214 4545 EXT.107",
     fax: "+966 11 227 8226 EXT.102",
   },
   {
     city: "Jeddah Office",
-    image: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&q=80",
+    image: new URL("../assets/jeddah.jpg", import.meta.url).href,
     address: "",
     tel: "+966 12 616 9981 EXT.113",
     fax: "+966 12 691 2761",

@@ -1,5 +1,20 @@
 # React + Vite
 
+## Contact form email
+
+The contact form sends submissions to `techperson06@gmail.com` through the
+serverless function in `api/emailsender.js`. Deploy the project on Vercel (or a
+platform that supports this API-function format) and configure these environment
+variables for the deployment:
+
+- `GMAIL_USER`: the Gmail account used to send messages
+- `GMAIL_APP_PASSWORD`: an app password for that Gmail account
+
+The Gmail account must have 2-Step Verification enabled to create an app
+password. Keep these credentials server-side; do not add them to client-side
+`VITE_` variables. The plain Vite development server does not run the `api/`
+function, so verify email delivery from a deployment that supports the function.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

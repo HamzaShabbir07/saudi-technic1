@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
-import { RED, YELLOW } from "./shared-data";
+import { RED } from "./shared-data";
+
+const PARTICLE_LINE_COLOR = "#0f0f0f"; // darker yellow, scoped to this component only
 
 export default function HeroBackground({ id = "hero-particles" }) {
   const [init, setInit] = useState(false);
@@ -31,9 +33,9 @@ export default function HeroBackground({ id = "hero-particles" }) {
         },
       },
       particles: {
-        color: { value: YELLOW },
+        color: { value: RED },
         links: {
-          color: RED,
+          color: PARTICLE_LINE_COLOR,
           distance: 150,
           enable: true,
           opacity: 0.3,

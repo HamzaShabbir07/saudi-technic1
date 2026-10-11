@@ -5,21 +5,26 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { name, email, phone, company, inquiryType, subject, message } = req.body;
+  const { name, email, phone, company, inquiryType, subject, message } = req.body ?? {};
 
   if (!name || !email || !message) {
     return res.status(400).json({ error: "Missing required fields" });
   }
 
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: process.env.GMAIL_USER,
-      pass: process.env.GMAIL_APP_PASSWORD,
-    },
-  });
-
   try {
+    if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
+      console.error("Email delivery is not configured: missing Gmail credentials");
+      return res.status(500).json({ error: "Email delivery is not configured" });
+    }
+
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_APP_PASSWORD,
+      },
+    });
+
     await transporter.sendMail({
       from: `"STI Website" <${process.env.GMAIL_USER}>`,
       to: "techperson06@gmail.com",
@@ -28,9 +33,10 @@ export default async function handler(req, res) {
       text: [
         `Name: ${name}`,
         `Email: ${email}`,
-        `Phone: ${phone}`,
-        `Company: ${company}`,
-        `Inquiry type: ${inquiryType}`,
+        `Phone: ${phone || "Not provided"}`,
+        `Industry / Company: ${company || "Not provided"}`,
+        `Inquiry type: ${inquiryType || "Not provided"}`,
+        `Subject: ${subject || "Not provided"}`,
         "",
         message,
       ].join("\n"),

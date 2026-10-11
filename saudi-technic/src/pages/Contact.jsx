@@ -57,15 +57,17 @@ export default function Contact() {
         body: JSON.stringify(form),
       });
 
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Failed to send");
+      const data = await res.json().catch(() => null);
+      if (!res.ok || data?.success !== true) {
+        throw new Error(data?.error || "Email service did not confirm delivery. Please try again later.");
       }
 
       setShowAlert(true);
     } catch (err) {
       console.error("Send failed:", err);
-      setError("Something went wrong sending your message. Please try again or email us directly.");
+      setError(err instanceof Error
+        ? err.message
+        : "Something went wrong sending your message. Please try again or email us directly.");
     } finally {
       setSending(false);
     }
