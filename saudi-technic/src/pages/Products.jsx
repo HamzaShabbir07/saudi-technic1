@@ -25,7 +25,12 @@ export default function Products() {
     "Mining & Minerals",
   ];
 
-  const shown = filter === "All" ? PRODUCTS : PRODUCTS.filter((p) => p.sector === filter);
+  const shown = filter === "All"
+    ? PRODUCTS.filter((product, index, products) =>
+        products.findIndex((item) => item.name === product.name) === index
+      )
+    : PRODUCTS.filter((product) => product.sector === filter);
+  const imageIndexesByProduct = new Map();
 
   return (
     <div className="sti-fade-page">
@@ -62,12 +67,14 @@ export default function Products() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {shown.map((p, i) => {
             const details = getProductDetails(p);
+            const imageIndex = imageIndexesByProduct.get(p.name) ?? 0;
+            imageIndexesByProduct.set(p.name, imageIndex + 1);
             return (
               <Reveal key={`${p.sector}-${p.name}`} delay={(i % 3) * 100}>
                 <div className="sti-card overflow-hidden h-full flex flex-col" style={{ background: "white", border: "1px solid rgba(24,26,32,0.06)" }}>
                   <div className="h-36 relative overflow-hidden" style={{ background: `linear-gradient(135deg, rgba(232,56,79,0.1), rgba(255,197,61,0.15))` }}>
                     <img
-                      src={details.images[i % details.images.length]}
+                      src={details.images[imageIndex % details.images.length]}
                       alt={details.title}
                       className="absolute inset-0 h-full w-full object-cover object-center"
                       loading="lazy"

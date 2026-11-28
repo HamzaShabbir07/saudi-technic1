@@ -1,38 +1,62 @@
 const documentImages = {
-  nmfire: [new URL("../assets/products/johnson-1.jpg", import.meta.url).href],
+  nmfire: [new URL("../assets/products/11_nmfire_firefighting_pumps.webp", import.meta.url).href],
   marley: [
+    new URL("../assets/products/10_spx_marley_cooling_towers.webp", import.meta.url).href,
     new URL("../assets/products/marley-1.jpg", import.meta.url).href,
-    new URL("../assets/products/marley-2.jpg", import.meta.url).href,
   ],
   trosten: [
+    new URL("../assets/products/09_trosten_hvac_solutions.webp", import.meta.url).href,
+    new URL("../assets/products/13_trosten_air_conditioning_equipment.webp", import.meta.url).href,
     new URL("../assets/products/trosten-1.jpg", import.meta.url).href,
     new URL("../assets/products/trosten-2.jpg", import.meta.url).href,
   ],
   fri: [
+    new URL("../assets/products/08_fri_industrial_valves.webp", import.meta.url).href,
     new URL("../assets/products/fri-1.jpg", import.meta.url).href,
     new URL("../assets/products/fri-2.jpg", import.meta.url).href,
   ],
-  cleanova: [new URL("../assets/products/cleanova-1.jpg", import.meta.url).href],
+  cleanova: [
+    new URL("../assets/products/07_cleanova_pureair_filtration_solutions.webp", import.meta.url).href,
+    new URL("../assets/products/14_dollinger_filtration.webp", import.meta.url).href,
+    new URL("../assets/products/19_cleanova_dollinger_7_stack_rental_filtration_skid.webp", import.meta.url).href,
+    new URL("../assets/products/20_cleanova_dollinger_19_stack_rental_filtration_skid.webp", import.meta.url).href,
+    new URL("../assets/products/cleanova-1.jpg", import.meta.url).href,
+  ],
   johnson: [
+    new URL("../assets/products/06_spx_johnson_industrial_pumps.webp", import.meta.url).href,
     new URL("../assets/products/johnson-1.jpg", import.meta.url).href,
     new URL("../assets/products/johnson-2.jpg", import.meta.url).href,
   ],
   thi: [
+    new URL("../assets/products/05_thi_extruder_parts.webp", import.meta.url).href,
     new URL("../assets/products/thi-1.jpg", import.meta.url).href,
     new URL("../assets/products/thi-2.jpg", import.meta.url).href,
   ],
   bran: [
+    new URL("../assets/products/04_spx_bran_luebbe_online_analyzers.webp", import.meta.url).href,
     new URL("../assets/products/bran-1.jpg", import.meta.url).href,
     new URL("../assets/products/bran-2.jpg", import.meta.url).href,
   ],
   pipex: [
+    new URL("../assets/products/03_pipex_seamless_stainless_tubes_pipes.webp", import.meta.url).href,
     new URL("../assets/products/pipex-1.jpg", import.meta.url).href,
     new URL("../assets/products/pipex-2.jpg", import.meta.url).href,
   ],
   chemineer: [
+    new URL("../assets/products/02_nov_chemineer_mixers.webp", import.meta.url).href,
     new URL("../assets/products/chemineer-1.jpg", import.meta.url).href,
     new URL("../assets/products/chemineer-2.jpg", import.meta.url).href,
   ],
+  kflex: [new URL("../assets/products/01_k_flex_insulation_systems.webp", import.meta.url).href],
+  pureair: [new URL("../assets/products/12_pureair_gas_phase_filtration.webp", import.meta.url).href],
+  liberty: [new URL("../assets/products/18_liberty_wastewater_pumps.webp", import.meta.url).href],
+  neptune: [new URL("../assets/products/17_neptune_metering_pumps_feed_systems.webp", import.meta.url).href],
+  yildiz: [new URL("../assets/products/21_yildiz_positive_displacement_pumps.webp", import.meta.url).href],
+  plenty: [
+    new URL("../assets/products/15_plenty_filtration.webp", import.meta.url).href,
+    new URL("../assets/products/19_plenty_side_entry_mixers.webp", import.meta.url).href,
+  ],
+  lightnin: [new URL("../assets/products/16_lightnin_industrial_mixers.webp", import.meta.url).href],
 };
 
 const detailsByKey = {
@@ -47,7 +71,6 @@ const detailsByKey = {
     ],
     applications: ["Industrial plants", "Refineries", "Oil & gas facilities", "Power plants", "High-rise buildings", "Marine & offshore"],
     images: documentImages.nmfire,
-    imageNote: "Illustrative pump image. The NMFIRE section of the supplied document did not include a product photo.",
   },
   marley: {
     title: "SPX Marley Cooling Towers",
@@ -103,6 +126,13 @@ const detailsByKey = {
     ],
     applications: ["Oil & gas", "Power plants", "LNG processing", "Refineries", "HVAC", "Marine", "Industrial emission control", "Electronics protection"],
     images: documentImages.cleanova,
+  },
+  pureair: {
+    title: "PureAIR Filtration Solutions",
+    overview: "PureAIR provides gas-phase filtration systems and chemical adsorbent media for controlling airborne contaminants in industrial and building environments.",
+    range: ["Gas-phase filtration systems", "Chemical adsorbent media", "Air filtration solutions"],
+    applications: ["HVAC", "Industrial facilities", "Power plants", "Marine"],
+    images: documentImages.pureair,
   },
   johnson: {
     title: "SPX Johnson Industrial Pumps",
@@ -172,6 +202,34 @@ const detailsByKey = {
     applications: ["Chemical & petrochemical processing", "Water & wastewater treatment", "Oil & gas storage", "Food & beverage", "Power generation", "Pharmaceutical blending"],
     images: documentImages.chemineer,
   },
+  kflex: {
+    title: "K-FLEX Insulation Systems",
+    overview: "K-FLEX insulation solutions provide thermal, acoustic, and condensation control for HVAC, process, and building-service installations.",
+    range: ["Closed-cell elastomeric insulation", "Pipe and equipment insulation", "Thermal and acoustic solutions"],
+    applications: ["HVAC", "Oil & gas", "Power", "Industrial facilities"],
+    images: documentImages.kflex,
+  },
+  liberty: {
+    title: "Liberty Industrial Pumps",
+    overview: "Liberty Pumps supplies reliable pumping equipment for wastewater, drainage, and industrial liquid-handling applications.",
+    range: ["Wastewater pumps", "Drainage pumps", "Industrial pumping systems"],
+    applications: ["Water & wastewater", "Industrial facilities", "Infrastructure"],
+    images: documentImages.liberty,
+  },
+  neptune: {
+    title: "Neptune Metering Pumps & Feed Systems",
+    overview: "Neptune provides precision metering pumps and engineered chemical feed systems for controlled dosing applications.",
+    range: ["Metering pumps", "Chemical feed systems", "Dosing and control equipment"],
+    applications: ["Water treatment", "Chemical processing", "Oil & gas"],
+    images: documentImages.neptune,
+  },
+  yildiz: {
+    title: "YILDIZ Positive Displacement Pumps",
+    overview: "YILDIZ positive displacement pumps are engineered for accurate transfer of viscous and demanding industrial fluids.",
+    range: ["Positive displacement pumps", "Industrial fluid transfer", "Viscous product handling"],
+    applications: ["Oil & gas", "Petrochemical", "Industrial manufacturing"],
+    images: documentImages.yildiz,
+  },
 };
 
 const profileKeyByName = {
@@ -180,20 +238,55 @@ const profileKeyByName = {
   Trosten: "trosten",
   "F.R.I. Srl": "fri",
   Cleanova: "cleanova",
-  "PureAIR Filtration": "cleanova",
+  "PureAIR Filtration": "pureair",
   "SPXFLOW Johnson Pump": "johnson",
   "Tokyo Hardfacing Inc": "thi",
   "SPXFLOW Bran+Luebbe": "bran",
   "Pipex Italia": "pipex",
   NOV: "chemineer",
+  "K-FLEX": "kflex",
+  "Liberty Pumps": "liberty",
+  Neptune: "neptune",
+  "YILDIZ PUMPS": "yildiz",
 };
 
 const fallbackImages = {
   cleanova: documentImages.cleanova,
   fri: documentImages.fri,
   johnson: documentImages.johnson,
-  flex: [new URL("../assets/Agencies/K_Flex.png", import.meta.url).href],
-  nov: [new URL("../assets/Agencies/NOV.png", import.meta.url).href],
+  flex: documentImages.kflex,
+  nov: documentImages.chemineer,
+  kflex: documentImages.kflex,
+  pureair: documentImages.pureair,
+  liberty: documentImages.liberty,
+  neptune: documentImages.neptune,
+  yildiz: documentImages.yildiz,
+  liquid: [new URL("../assets/products/08_liquid_process_filter_vessel.webp", import.meta.url).href],
+  gasProcess: [new URL("../assets/products/07_gas_process_filter_vessel.webp", import.meta.url).href],
+  coalescer: [new URL("../assets/products/09_gas_liquid_coalescer_separator.webp", import.meta.url).href],
+  cartridge: [
+    new URL("../assets/products/10_filter_cartridges_elements.webp", import.meta.url).href,
+    new URL("../assets/products/12_high_flow_cartridge_filter.webp", import.meta.url).href,
+  ],
+  bag: [new URL("../assets/products/11_bag_filter_housing.webp", import.meta.url).href],
+  strainer: [
+    new URL("../assets/products/13_single_basket_strainer.webp", import.meta.url).href,
+    new URL("../assets/products/14_duplex_basket_strainer.webp", import.meta.url).href,
+  ],
+  membrane: [new URL("../assets/products/12_high_flow_cartridge_filter.webp", import.meta.url).href],
+  desalter: [new URL("../assets/products/18_diesel_fuel_filtration_skid.webp", import.meta.url).href],
+  skid: [new URL("../assets/products/17_diesel_fuel_filter_coalescer.webp", import.meta.url).href],
+  oilMistUnit: [new URL("../assets/products/05_oil_mist_eliminator_unit.webp", import.meta.url).href],
+  oilMistElements: [new URL("../assets/products/06_oil_mist_eliminator_elements.webp", import.meta.url).href],
+  airIntake: [
+    new URL("../assets/products/01_air_intake_panel_filter.webp", import.meta.url).href,
+    new URL("../assets/products/02_single_stage_air_intake_filter.webp", import.meta.url).href,
+  ],
+  pulseJet: [new URL("../assets/products/04_pulse_jet_air_filter_system.webp", import.meta.url).href],
+  selfCleaning: [new URL("../assets/products/15_self_cleaning_backwash_filter.webp", import.meta.url).href],
+  tStrainer: [new URL("../assets/products/16_t_type_pipeline_strainer.webp", import.meta.url).href],
+  dieselCoalescer: [new URL("../assets/products/17_diesel_fuel_filter_coalescer.webp", import.meta.url).href],
+  hascon: [new URL("../assets/products/20_hascon_dust_collection_separation.webp", import.meta.url).href],
 };
 
 export function getProductDetails(product) {
@@ -201,15 +294,29 @@ export function getProductDetails(product) {
   if (profileKey) return detailsByKey[profileKey];
 
   const productText = `${product.name} ${product.tag} ${product.spec}`.toLowerCase();
-  const fallbackKey = product.name === "K-FLEX"
-    ? "flex"
-    : productText.includes("valve")
-      ? "fri"
-      : productText.includes("pump")
-        ? "johnson"
-        : productText.includes("filter") || productText.includes("separation")
-          ? "cleanova"
-          : "nov";
+  const fallbackKey = productText.includes("liquid filter")
+    ? "liquid"
+    : productText.includes("gas process")
+      ? "gasProcess"
+      : productText.includes("skid")
+        ? "skid"
+        : productText.includes("coalescer") || productText.includes("separator")
+        ? "coalescer"
+        : productText.includes("cartridge") || productText.includes("bag filtration")
+          ? "cartridge"
+          : productText.includes("strainer") || productText.includes("basket")
+            ? "strainer"
+            : productText.includes("membrane")
+              ? "membrane"
+              : productText.includes("desalter") || productText.includes("dehydration")
+                ? "desalter"
+                : productText.includes("valve")
+                  ? "fri"
+                  : productText.includes("pump")
+                    ? "johnson"
+                    : productText.includes("filter") || productText.includes("separation")
+                      ? "cleanova"
+                      : "nov";
 
   return {
     title: product.name,
