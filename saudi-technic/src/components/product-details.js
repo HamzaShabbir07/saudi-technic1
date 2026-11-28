@@ -1,3 +1,5 @@
+import { PRODUCT_DESCRIPTIONS } from "./shared-data";
+
 const documentImages = {
   nmfire: [new URL("../assets/products/11_nmfire_firefighting_pumps.webp", import.meta.url).href],
   marley: [
@@ -290,6 +292,17 @@ const fallbackImages = {
 };
 
 export function getProductDetails(product) {
+  if (product.image) {
+    return {
+      title: product.name,
+      overview: product.spec,
+      range: [],
+      descriptionBullets: [PRODUCT_DESCRIPTIONS[product.name] ?? product.spec],
+      applications: [product.category],
+      images: [product.image],
+    };
+  }
+
   const profileKey = profileKeyByName[product.name];
   if (profileKey) return detailsByKey[profileKey];
 

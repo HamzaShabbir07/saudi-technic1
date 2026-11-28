@@ -1,35 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Circle, X, ArrowRight } from "lucide-react";
 import { Reveal, SectionEyebrow } from "../components/Shared";
-import { PRODUCTS, RED, RED_DARK, YELLOW, INK, SLATE } from "../components/shared-data";
+import { CATEGORY_PRODUCTS, RED, RED_DARK, YELLOW, INK, SLATE } from "../components/shared-data";
 import { getProductDetails } from "../components/product-details";
 
 export default function Products() {
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState("ALL");
   const [selectedProduct, setSelectedProduct] = useState(null);
   const closeModal = useCallback(() => setSelectedProduct(null), []);
 
   const cats = [
-    "All",
-    "Oil & Gas",
-    "Power & Energy",
-    "Petrochemical & Refinery",
-    "Water & Wastewater",
-    "Industrial Manufacturing",
-    "HVAC & Building Services",
-    "Cooling Tower & Thermal Management",
-    "Marine & Offshore",
-    "Food & Beverage",
-    "Renewable & Hydrogen",
-    "Pharmaceutical & Biotech",
-    "Mining & Minerals",
+    "ALL",
+    "FILTRATION",
+    "INSOLATION",
+    "HVAC & BUILDING SERVICES",
+    "PUMPS",
+    "COOLING TOWERS",
+    "RENTAL SKIDS",
+    "VALVES",
   ];
 
-  const shown = filter === "All"
-    ? PRODUCTS.filter((product, index, products) =>
-        products.findIndex((item) => item.name === product.name) === index
-      )
-    : PRODUCTS.filter((product) => product.sector === filter);
+  const shown = filter === "ALL"
+    ? CATEGORY_PRODUCTS
+    : CATEGORY_PRODUCTS.filter((product) => product.category === filter);
   const imageIndexesByProduct = new Map();
 
   return (
@@ -219,6 +212,20 @@ function ProductDetailsModal({ product, details, onClose }) {
             {details.title}
           </h2>
           <p className="mt-4 text-sm leading-7" style={{ color: SLATE }}>{details.overview}</p>
+
+          {details.descriptionBullets?.length > 0 && (
+            <section className="mt-7">
+              <h3 className="font-display text-base font-700">Product description</h3>
+              <ul className="mt-3 space-y-2.5">
+                {details.descriptionBullets.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-6" style={{ color: SLATE }}>
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: RED }} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {details.range.length > 0 ? (
             <section className="mt-7">

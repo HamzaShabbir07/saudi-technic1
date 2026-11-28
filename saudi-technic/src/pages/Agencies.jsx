@@ -16,6 +16,14 @@ const partnerInfo = {
     specialty: "Industrial Materials",
     description: "Insulation solutions for industrial and building-services systems.",
   },
+  "Goulds Pumps": {
+    specialty: "Pumps & Fluid Handling",
+    description: "High-efficiency pump solutions for industrial, commercial, and municipal applications.",
+  },
+  NMFIRE: {
+    specialty: "Pumps & Fluid Handling",
+    description: "Certified fire-protection pumps and systems for critical safety applications.",
+  },
   NOV: {
     specialty: "Process Technology",
     description: "Mixing and agitation equipment for industrial process applications.",
@@ -214,9 +222,21 @@ export default function Agencies() {
                           {agency.name}
                         </h3>
                       </div>
-                      <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/[0.08] text-slate-500 transition-all duration-300 group-hover:border-[#E8384F] group-hover:bg-[#E8384F] group-hover:text-white">
+                      {agency.website ? (
+                        <a
+                          href={agency.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${agency.name} website`}
+                          className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/[0.08] text-slate-500 transition-all duration-300 group-hover:border-[#E8384F] group-hover:bg-[#E8384F] group-hover:text-white"
+                        >
+                          <ArrowUpRight size={16} />
+                        </a>
+                      ) : (
+                        <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/[0.08] text-slate-500">
                         <ArrowUpRight size={16} />
-                      </span>
+                        </span>
+                      )}
                     </div>
                     <p className="mt-3 text-[13px] leading-6" style={{ color: SLATE }}>{info.description}</p>
                   </div>
