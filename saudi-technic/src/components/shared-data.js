@@ -140,7 +140,6 @@ export const CATEGORY_PRODUCTS = [
   { name: "Pulse Jet Air Filter System", category: "FILTRATION", tag: "Filtration", spec: "Self-cleaning pulse jet dust collection system", sector: "FILTRATION", image: new URL("../assets/products/04_pulse_jet_air_filter_system.webp", import.meta.url).href },
   { name: "Oil Mist Eliminator Unit", category: "FILTRATION", tag: "Filtration", spec: "Industrial oil mist separation unit", sector: "FILTRATION", image: new URL("../assets/products/05_oil_mist_eliminator_unit.webp", import.meta.url).href },
   { name: "Oil Mist Eliminator Elements", category: "FILTRATION", tag: "Filtration", spec: "Replacement coalescing and mist eliminator elements", sector: "FILTRATION", image: new URL("../assets/products/06_oil_mist_eliminator_elements.webp", import.meta.url).href },
-  { name: "Cleanova & PureAir Filtration Solutions", category: "FILTRATION", tag: "Filtration", spec: "Integrated industrial filtration and gas-phase solutions", sector: "FILTRATION", image: new URL("../assets/products/07_cleanova_pureair_filtration_solutions.webp", import.meta.url).href },
   { name: "Gas Process Filter Vessel", category: "FILTRATION", tag: "Filtration", spec: "Engineered vessel for gas process filtration", sector: "FILTRATION", image: new URL("../assets/products/07_gas_process_filter_vessel.webp", import.meta.url).href },
   { name: "Liquid Process Filter Vessel", category: "FILTRATION", tag: "Filtration", spec: "High-performance liquid process filter vessel", sector: "FILTRATION", image: new URL("../assets/products/08_liquid_process_filter_vessel.webp", import.meta.url).href },
   { name: "Gas-Liquid Coalescer Separator", category: "FILTRATION", tag: "Filtration", spec: "Gas and liquid coalescing separation vessel", sector: "FILTRATION", image: new URL("../assets/products/09_gas_liquid_coalescer_separator.webp", import.meta.url).href },
@@ -158,7 +157,7 @@ export const CATEGORY_PRODUCTS = [
   { name: "Diesel Fuel Filtration Skid", category: "FILTRATION", tag: "Filtration", spec: "Skid-mounted diesel fuel filtration system", sector: "FILTRATION", image: new URL("../assets/products/18_diesel_fuel_filtration_skid.webp", import.meta.url).href },
   { name: "Hascon Dust Collection & Separation", category: "FILTRATION", tag: "Filtration", spec: "Dust collection and process separation system", sector: "FILTRATION", image: new URL("../assets/products/20_hascon_dust_collection_separation.webp", import.meta.url).href },
 
-  { name: "K-FLEX Insulation Systems", category: "INSOLATION", tag: "Insulation", spec: "Closed-cell thermal, acoustic and condensation insulation", sector: "INSOLATION", image: new URL("../assets/products/01_k_flex_insulation_systems.webp", import.meta.url).href },
+  { name: "K-FLEX Insulation Systems", category: "INSULATION", tag: "Insulation", spec: "Closed-cell thermal, acoustic and condensation insulation", sector: "INSULATION", image: new URL("../assets/products/01_k_flex_insulation_systems.webp", import.meta.url).href },
 
   { name: "Trosten HVAC Solutions", category: "HVAC & BUILDING SERVICES", tag: "HVAC", spec: "Centralized HVAC and air-conditioning solutions", sector: "HVAC & BUILDING SERVICES", image: new URL("../assets/products/09_trosten_hvac_solutions.webp", import.meta.url).href },
   { name: "Trosten Air-Conditioning Equipment", category: "HVAC & BUILDING SERVICES", tag: "HVAC", spec: "Building air-conditioning and ventilation equipment", sector: "HVAC & BUILDING SERVICES", image: new URL("../assets/products/13_trosten_air_conditioning_equipment.webp", import.meta.url).href },
@@ -175,13 +174,12 @@ export const CATEGORY_PRODUCTS = [
   { name: "Cleanova 19-Stack Rental Filtration Skid", category: "RENTAL SKIDS", tag: "Rental Skids", spec: "Large mobile nineteen-stack rental filtration package", sector: "RENTAL SKIDS", image: new URL("../assets/products/20_cleanova_dollinger_19_stack_rental_filtration_skid.webp", import.meta.url).href },
 
   { name: "FRI Industrial Valves", category: "VALVES", tag: "Valves", spec: "API and EN-standard industrial valves", sector: "VALVES", image: new URL("../assets/products/08_fri_industrial_valves.webp", import.meta.url).href },
-  { name: "PipeX Seamless Stainless Tubes & Pipes", category: "VALVES", tag: "Valves & Piping", spec: "Seamless stainless tubes and piping systems", sector: "VALVES", image: new URL("../assets/products/03_pipex_seamless_stainless_tubes_pipes.webp", import.meta.url).href },
+  { name: "PipeX Seamless Stainless Tubes & Pipes", category: "TUBES & PIPING", tag: "Tubes & Piping", spec: "Seamless stainless tubes and piping systems", sector: "TUBES & PIPING", image: new URL("../assets/products/03_pipex_seamless_stainless_tubes_pipes.webp", import.meta.url).href },
 
-  { name: "SPX Bran+Luebbe Online Analyzers", category: "PUMPS", tag: "Metering & Analysis", spec: "Online analyzers and precision metering systems", sector: "PUMPS", image: new URL("../assets/products/04_spx_bran_luebbe_online_analyzers.webp", import.meta.url).href },
   { name: "Tokyo Hardfacing Extruder Parts", category: "PUMPS", tag: "Industrial Components", spec: "Wear-resistant hardfacing and extruder components", sector: "PUMPS", image: new URL("../assets/products/05_thi_extruder_parts.webp", import.meta.url).href },
-  { name: "NOV Chemineer Mixers", category: "PUMPS", tag: "Mixing", spec: "Industrial mixers and agitators", sector: "PUMPS", image: new URL("../assets/products/02_nov_chemineer_mixers.webp", import.meta.url).href },
-  { name: "Lightnin Industrial Mixers", category: "PUMPS", tag: "Mixing", spec: "Heavy-duty industrial mixing systems", sector: "PUMPS", image: new URL("../assets/products/16_lightnin_industrial_mixers.webp", import.meta.url).href },
-  { name: "Plenty Side-Entry Mixers", category: "PUMPS", tag: "Mixing", spec: "Side-entry tank and vessel mixing systems", sector: "PUMPS", image: new URL("../assets/products/19_plenty_side_entry_mixers.webp", import.meta.url).href },
+  { name: "NOV Chemineer Mixers", category: "MIXERS", tag: "Mixing", spec: "Industrial mixers and agitators", sector: "MIXERS", image: new URL("../assets/products/02_nov_chemineer_mixers.webp", import.meta.url).href },
+  { name: "Lightnin Industrial Mixers", category: "MIXERS", tag: "Mixing", spec: "Heavy-duty industrial mixing systems", sector: "MIXERS", image: new URL("../assets/products/16_lightnin_industrial_mixers.webp", import.meta.url).href },
+  { name: "Plenty Side-Entry Mixers", category: "MIXERS", tag: "Mixing", spec: "Side-entry tank and vessel mixing systems", sector: "MIXERS", image: new URL("../assets/products/19_plenty_side_entry_mixers.webp", import.meta.url).href },
 ];
 
 export const PRODUCT_DESCRIPTIONS = {

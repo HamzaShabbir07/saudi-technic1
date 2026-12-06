@@ -12,12 +12,14 @@ export default function Products() {
   const cats = [
     "ALL",
     "FILTRATION",
-    "INSOLATION",
+    "INSULATION",
     "HVAC & BUILDING SERVICES",
     "PUMPS",
+    "MIXERS",
     "COOLING TOWERS",
     "RENTAL SKIDS",
     "VALVES",
+    "TUBES & PIPING",
   ];
 
   const shown = filter === "ALL"
