@@ -1,11 +1,11 @@
 import { useRef } from "react";
 import {
-  ShieldCheck, ArrowRight, ArrowUpRight, Award, Factory, CheckCircle2,
+   ArrowRight, ArrowUpRight, Award, Factory, CheckCircle2,
   Users, Filter
 } from "lucide-react";
 
 import {
-  Reveal, Counter, Pill, SectionEyebrow, ParallaxScene, LogoBox
+  Reveal, Counter, SectionEyebrow, ParallaxScene, LogoBox
 } from "../components/Shared";
 import {
   SECTORS, EXPERTISE, CLIENTS, RED, RED_DARK, YELLOW, INK, SLATE, YELLOW_DARK
@@ -31,7 +31,6 @@ export default function Home({ setPage }) {
               className="relative z-10 max-w-xl"
               style={{ background: "#FAF7F0" }}
             >
-              <Pill><ShieldCheck size={14} /> ISO-aligned quality since 1984</Pill>
               <h1 className="font-display font-800 text-[38px] sm:text-[46px] lg:text-[50px] leading-[1.08] tracking-tight mt-5">
                 Empowering{" "}
                 <span style={{ background: `linear-gradient(90deg, ${RED}, ${YELLOW_DARK})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
@@ -40,7 +39,7 @@ export default function Home({ setPage }) {
                 & Industrial Infrastructure Since 1984
               </h1>
               <p className="mt-6 text-[17px] leading-relaxed max-w-lg" style={{ color: SLATE }}>
-                STI delivers technical services, trading solutions and total filtration & separation systems to Saudi Arabia's Oil, Gas, Petrochemical, Power and Water industries.
+                STI delivers technical services, trading solutions and total filtration & separation systems to Saudi Arabia's Oil, Gas, Petrochemical, Power, Water, Mining and Building industries.
               </p>
               <div className="mt-9 flex flex-wrap gap-4">
                 <button onClick={() => setPage("Products")} className="sti-btn-primary text-white font-700 px-7 py-4 rounded-full inline-flex items-center gap-2">
@@ -60,7 +59,7 @@ export default function Home({ setPage }) {
                   <div className="grid grid-cols-2 gap-6">
                     {[
                       { icon: Award, val: 40, suf: "+", label: "Years of Excellence" },
-                      { icon: Factory, val: 5, suf: "", label: "Core Sectors Served" },
+                      { icon: Factory, val: SECTORS.length, suf: "", label: "Core Sectors Served" },
                       { icon: CheckCircle2, val: 500, suf: "+", label: "Completed Projects" },
                       { icon: Users, val: 120, suf: "+", label: "Industrial Partners" },
                     ].map((s, i) => (
@@ -107,9 +106,9 @@ export default function Home({ setPage }) {
             <h2 className="font-display font-700 text-3xl lg:text-4xl max-w-xl">Total solutions, engineered for demanding process environments</h2>
           </Reveal>
 
-          <div className="grid md:grid-cols-3 gap-7 mt-12">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-7 mt-12">
             {EXPERTISE.map((e, i) => (
-              <Reveal key={e.title} delay={i * 120}>
+              <Reveal key={`${e.title}-${i}`} delay={i * 120}>
                 <div className="sti-card p-8 h-full" style={{ background: "white", border: "1px solid rgba(24,26,32,0.06)" }}>
                   <div className="sti-icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ background: i === 1 ? YELLOW : `linear-gradient(135deg, ${RED}, ${RED_DARK})` }}>
                     <e.icon size={24} color={i === 1 ? INK : "white"} />

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Droplets, Flame, Fuel, Zap, Waves, Filter, Globe2, Wrench } from "lucide-react";
+import { Building2, Droplets, Flame, Fuel, Pickaxe, Zap, Waves, Filter, Globe2, Wrench } from "lucide-react";
 
 export const RED = "#E8384F";
 export const RED_DARK = "#B92338";
@@ -10,7 +10,7 @@ export const INK = "#181A20";
 export const PAPER = "#FFFBF5";
 export const SLATE = "#6B7280";
 
-export const NAV = ["Home", "About Us", "Products", "Agencies", "Clients", "Careers", "Contact Us"];
+export const NAV = ["Home", "About Us", "Products", "Partners", "Clients", "Careers", "Contact Us"];
 
 export const SECTORS = [
   { name: "Oil", icon: Fuel },
@@ -18,11 +18,14 @@ export const SECTORS = [
   { name: "Petrochemical", icon: Droplets },
   { name: "Power", icon: Zap },
   { name: "Water", icon: Waves },
+  { name: "Mining", icon: Pickaxe },
+  { name: "Building", icon: Building2 },
 ];
 
 export const EXPERTISE = [
   { icon: Filter, title: "Filtration & Separation", text: "Engineered filtration and separation systems built to keep process fluids clean, compliant and running." },
   { icon: Globe2, title: "Trading Services", text: "Sourcing and supply of specialised industrial equipment from trusted global manufacturers into the Kingdom." },
+  { icon: Wrench, title: "Technical Engineering", text: "On-site technical support, commissioning and lifecycle service backed by four decades of plant experience." },
   { icon: Wrench, title: "Technical Engineering", text: "On-site technical support, commissioning and lifecycle service backed by four decades of plant experience." },
 ];
 
@@ -154,8 +157,6 @@ export const CATEGORY_PRODUCTS = [
   { name: "Plenty Filtration", category: "FILTRATION", tag: "Filtration", spec: "Specialized filtration equipment", sector: "FILTRATION", image: new URL("../assets/products/15_plenty_filtration.webp", import.meta.url).href },
   { name: "T-Type Pipeline Strainer", category: "FILTRATION", tag: "Filtration", spec: "Inline T-type pipeline strainer", sector: "FILTRATION", image: new URL("../assets/products/16_t_type_pipeline_strainer.webp", import.meta.url).href },
   { name: "Diesel Fuel Filter Coalescer", category: "FILTRATION", tag: "Filtration", spec: "Diesel fuel coalescing and filtration package", sector: "FILTRATION", image: new URL("../assets/products/17_diesel_fuel_filter_coalescer.webp", import.meta.url).href },
-  { name: "Diesel Fuel Filtration Skid", category: "FILTRATION", tag: "Filtration", spec: "Skid-mounted diesel fuel filtration system", sector: "FILTRATION", image: new URL("../assets/products/18_diesel_fuel_filtration_skid.webp", import.meta.url).href },
-  { name: "Hascon Dust Collection & Separation", category: "FILTRATION", tag: "Filtration", spec: "Dust collection and process separation system", sector: "FILTRATION", image: new URL("../assets/products/20_hascon_dust_collection_separation.webp", import.meta.url).href },
 
   { name: "K-FLEX Insulation Systems", category: "INSULATION", tag: "Insulation", spec: "Closed-cell thermal, acoustic and condensation insulation", sector: "INSULATION", image: new URL("../assets/products/01_k_flex_insulation_systems.webp", import.meta.url).href },
 
@@ -170,16 +171,14 @@ export const CATEGORY_PRODUCTS = [
 
   { name: "SPX Marley Cooling Towers", category: "COOLING TOWERS", tag: "Cooling Towers", spec: "Crossflow and counterflow cooling tower solutions", sector: "COOLING TOWERS", image: new URL("../assets/products/10_spx_marley_cooling_towers.webp", import.meta.url).href },
 
-  { name: "Cleanova 7-Stack Rental Filtration Skid", category: "RENTAL SKIDS", tag: "Rental Skids", spec: "Mobile seven-stack rental filtration package", sector: "RENTAL SKIDS", image: new URL("../assets/products/19_cleanova_dollinger_7_stack_rental_filtration_skid.webp", import.meta.url).href },
-  { name: "Cleanova 19-Stack Rental Filtration Skid", category: "RENTAL SKIDS", tag: "Rental Skids", spec: "Large mobile nineteen-stack rental filtration package", sector: "RENTAL SKIDS", image: new URL("../assets/products/20_cleanova_dollinger_19_stack_rental_filtration_skid.webp", import.meta.url).href },
+  { name: "Cleanova 4-Stack Rental Filtration Skid", category: "SERVICES", tag: "Services", spec: "Mobile 4-stack rental filtration package", sector: "SERVICES", image: new URL("../assets/products/rental-filtration-skid.png", import.meta.url).href, imageSide: "left" },
+  { name: "Cleanova 7-Stack Rental Filtration Skid", category: "SERVICES", tag: "Services", spec: "Mobile 7-stack rental filtration package", sector: "SERVICES", image: new URL("../assets/products/19_cleanova_dollinger_7_stack_rental_filtration_skid.webp", import.meta.url).href, imageSide: "left" },
+  { name: "Cleanova 19-Stack Rental Filtration Skid", category: "SERVICES", tag: "Services", spec: "Large mobile 19-stack rental filtration package", sector: "SERVICES", image: new URL("../assets/products/20_cleanova_dollinger_19_stack_rental_filtration_skid.webp", import.meta.url).href, imageSide: "left" },
 
   { name: "FRI Industrial Valves", category: "VALVES", tag: "Valves", spec: "API and EN-standard industrial valves", sector: "VALVES", image: new URL("../assets/products/08_fri_industrial_valves.webp", import.meta.url).href },
   { name: "PipeX Seamless Stainless Tubes & Pipes", category: "TUBES & PIPING", tag: "Tubes & Piping", spec: "Seamless stainless tubes and piping systems", sector: "TUBES & PIPING", image: new URL("../assets/products/03_pipex_seamless_stainless_tubes_pipes.webp", import.meta.url).href },
 
-  { name: "Tokyo Hardfacing Extruder Parts", category: "PUMPS", tag: "Industrial Components", spec: "Wear-resistant hardfacing and extruder components", sector: "PUMPS", image: new URL("../assets/products/05_thi_extruder_parts.webp", import.meta.url).href },
-  { name: "NOV Chemineer Mixers", category: "MIXERS", tag: "Mixing", spec: "Industrial mixers and agitators", sector: "MIXERS", image: new URL("../assets/products/02_nov_chemineer_mixers.webp", import.meta.url).href },
-  { name: "Lightnin Industrial Mixers", category: "MIXERS", tag: "Mixing", spec: "Heavy-duty industrial mixing systems", sector: "MIXERS", image: new URL("../assets/products/16_lightnin_industrial_mixers.webp", import.meta.url).href },
-  { name: "Plenty Side-Entry Mixers", category: "MIXERS", tag: "Mixing", spec: "Side-entry tank and vessel mixing systems", sector: "MIXERS", image: new URL("../assets/products/19_plenty_side_entry_mixers.webp", import.meta.url).href },
+ { name: "NOV Chemineer Mixers", category: "MIXERS", tag: "Mixing", spec: "Industrial mixers and agitators", sector: "MIXERS", image: new URL("../assets/products/02_nov_chemineer_mixers.webp", import.meta.url).href },
 ];
 
 export const PRODUCT_DESCRIPTIONS = {
@@ -215,8 +214,9 @@ export const PRODUCT_DESCRIPTIONS = {
   "Liberty Wastewater Pumps": "Pumping equipment for wastewater, drainage, and liquid-handling duties in facilities and infrastructure.",
   "YILDIZ Positive Displacement Pumps": "Positive-displacement pumping for moving viscous or demanding fluids at a controlled rate.",
   "SPX Marley Cooling Towers": "Evaporative cooling equipment transfers heat from circulating water for industrial and building applications.",
-  "Cleanova 7-Stack Rental Filtration Skid": "A mobile rental filtration package arranged with seven filter stacks for temporary or project-based service.",
-  "Cleanova 19-Stack Rental Filtration Skid": "A larger mobile rental package with nineteen filter stacks for temporary high-capacity filtration needs.",
+  "Cleanova 4-Stack Rental Filtration Skid": "A mobile rental filtration package arranged with 4 filter stacks for temporary or project-based service.",
+  "Cleanova 7-Stack Rental Filtration Skid": "A mobile rental filtration package arranged with 7 filter stacks for temporary or project-based service.",
+  "Cleanova 19-Stack Rental Filtration Skid": "A larger mobile rental package with 19 filter stacks for temporary high-capacity filtration needs.",
   "FRI Industrial Valves": "Industrial valves for controlling or isolating flow across demanding process and utility services.",
   "PipeX Seamless Stainless Tubes & Pipes": "Seamless stainless tubes and piping for conveying fluids in industrial process installations.",
   "SPX Bran+Luebbe Online Analyzers": "Online process analysis equipment helps monitor operating conditions and support process control.",
@@ -279,6 +279,7 @@ export const OFFICES = [
     address: "6524, 20B St. Ar Rakah Al Janubiyah Dist. Postal Code 34226 Al Khobar",
     tel: "+966 13 814 0326",
     fax: "+966 13 858 0202",
+    linkedin: "https://www.linkedin.com/company/sti-sauditechnicindustries/",
   },
   {
     city: "Riyadh Office",

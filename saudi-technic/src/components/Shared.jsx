@@ -124,13 +124,13 @@ export function GlobalStyle() {
   );
 }
 
-export function Logo() {
+export function Logo({ className = "h-20" }) {
   return (
     <div className="flex items-center">
       <img
         src={logo}
         alt="Saudi Technic Industries"
-        className="h-18 w-auto"
+        className={`${className} w-auto`}
       />
     </div>
   );

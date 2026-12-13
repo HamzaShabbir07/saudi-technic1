@@ -87,7 +87,7 @@ export default function Agencies() {
                   aria-hidden="true"
                 />
                 <div className="relative">
-                  <SectionEyebrow>Our agency network</SectionEyebrow>
+                  <SectionEyebrow>Our partner network</SectionEyebrow>
                   <h1 className="font-display max-w-2xl text-4xl font-800 leading-[1.12] sm:text-5xl lg:text-[58px]" style={{ color: INK }}>
                     Global expertise.
                     <span className="block" style={{ color: RED }}>Delivered locally.</span>
@@ -96,7 +96,7 @@ export default function Agencies() {
                     We connect Saudi industry with specialist manufacturers from around the world—bringing trusted technology and local support together.
                   </p>
                   <a
-                    href="#agency-directory"
+                    href="#partner-directory"
                     className="mt-7 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-700 text-white transition-all hover:-translate-y-0.5 hover:shadow-lg"
                     style={{ background: `linear-gradient(135deg, ${RED}, ${RED_DARK})` }}
                   >
@@ -138,7 +138,7 @@ export default function Agencies() {
         </Reveal>
       </section>
 
-      <section id="agency-directory" className="max-w-7xl mx-auto px-6 pb-20 lg:px-10">
+      <section id="partner-directory" className="max-w-7xl mx-auto px-6 pb-20 lg:px-10">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
@@ -215,9 +215,6 @@ export default function Agencies() {
                   <div className="flex flex-1 flex-col border-t border-black/[0.05] p-5 sm:p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <span className="text-[10px] font-700 uppercase tracking-[0.14em]" style={{ color: SLATE }}>
-                          Partner {String(AGENCIES.indexOf(agency) + 1).padStart(2, "0")}
-                        </span>
                         <h3 className="mt-1.5 font-display text-lg font-700 leading-snug" style={{ color: INK }}>
                           {agency.name}
                         </h3>

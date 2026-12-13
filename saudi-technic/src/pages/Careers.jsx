@@ -37,7 +37,7 @@ export default function Careers() {
                 <div className="px-6 pb-6">
                   <p className="text-[14px] leading-relaxed" style={{ color: SLATE }}>{j.desc}</p>
                   <p className="text-[13px] font-700 mt-4" style={{ color: RED }}>
-                    Please send your CV to info@sti-saudi.com
+                    Please send your CV to info@saudi-technic.com
                   </p>
                 </div>
               </div>

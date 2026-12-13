@@ -7,7 +7,7 @@ export default function Footer({ setPage }) {
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
           <div>
-            <Logo dark />
+            <Logo className="h-16" />
             <p className="text-[13px] mt-5 leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
               Technical services, trading and total filtration & separation solutions since 1984.
             </p>
@@ -34,7 +34,7 @@ export default function Footer({ setPage }) {
           <div>
             <p className="text-white font-700 text-[13px] uppercase tracking-wide mb-4">Contact</p>
             <p className="text-[13px] mb-2" style={{ color: "rgba(255,255,255,0.6)" }}>Dammam, Saudi Arabia</p>
-            <p className="text-[13px] mb-2" style={{ color: "rgba(255,255,255,0.6)" }}>info@sti-saudi.com</p>
+            <p className="text-[13px] mb-2" style={{ color: "rgba(255,255,255,0.6)" }}>info@saudi-technic.com</p>
           </div>
         </div>
 

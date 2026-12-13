@@ -300,6 +300,7 @@ export function getProductDetails(product) {
       descriptionBullets: [PRODUCT_DESCRIPTIONS[product.name] ?? product.spec],
       applications: [product.category],
       images: [product.image],
+      imageSide: product.imageSide ?? "left",
     };
   }
 

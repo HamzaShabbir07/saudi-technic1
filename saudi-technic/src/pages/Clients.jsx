@@ -47,7 +47,7 @@ export default function Clients() {
                   <Building2 size={23} style={{ color: "#FF7889" }} />
                 </div>
                 <div>
-                  <p className="font-display text-2xl font-800 text-white">{CLIENTS.length}</p>
+                  <p className="font-display text-2xl font-800 text-white">100+</p>
                   <p className="mt-0.5 text-xs font-600 text-white/55">organizations we serve</p>
                 </div>
               </div>

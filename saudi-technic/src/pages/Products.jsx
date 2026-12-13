@@ -4,6 +4,15 @@ import { Reveal, SectionEyebrow } from "../components/Shared";
 import { CATEGORY_PRODUCTS, RED, RED_DARK, YELLOW, INK, SLATE } from "../components/shared-data";
 import { getProductDetails } from "../components/product-details";
 
+function getFluidProductOrder(product) {
+  const text = `${product.name} ${product.spec}`.toLowerCase();
+
+  if (text.includes("gas") || text.includes("air")) return 0;
+  if (text.includes("oil") || text.includes("diesel") || text.includes("fuel")) return 1;
+  if (text.includes("liquid") || text.includes("water")) return 2;
+  return 3;
+}
+
 export default function Products() {
   const [filter, setFilter] = useState("ALL");
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -17,13 +26,13 @@ export default function Products() {
     "PUMPS",
     "MIXERS",
     "COOLING TOWERS",
-    "RENTAL SKIDS",
+    "SERVICES",
     "VALVES",
     "TUBES & PIPING",
   ];
 
   const shown = filter === "ALL"
-    ? CATEGORY_PRODUCTS
+    ? [...CATEGORY_PRODUCTS].sort((first, second) => getFluidProductOrder(first) - getFluidProductOrder(second))
     : CATEGORY_PRODUCTS.filter((product) => product.category === filter);
   const imageIndexesByProduct = new Map();
 
@@ -69,7 +78,7 @@ export default function Products() {
                 <div className="sti-card overflow-hidden h-full flex flex-col" style={{ background: "white", border: "1px solid rgba(24,26,32,0.06)" }}>
                   <div className="h-36 relative overflow-hidden" style={{ background: `linear-gradient(135deg, rgba(232,56,79,0.1), rgba(255,197,61,0.15))` }}>
                     <img
-                      src={details.images[imageIndex % details.images.length]}
+                      src={p.cardImage ?? details.images[imageIndex % details.images.length]}
                       alt={details.title}
                       className="absolute inset-0 h-full w-full object-cover object-center"
                       loading="lazy"
