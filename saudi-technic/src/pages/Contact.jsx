@@ -114,19 +114,6 @@ export default function Contact() {
                     <span className="font-700">Fax:</span> {office.fax}
                   </p>
                 </div>
-                {office.linkedin && (
-                  <div className="flex items-center gap-2">
-                    <a
-                      href={office.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[14px] font-700 hover:underline"
-                      style={{ color: RED }}
-                    >
-                      LinkedIn
-                    </a>
-                  </div>
-                )}
               </div>
             </Reveal>
           ))}

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Building2, Droplets, Flame, Fuel, Pickaxe, Zap, Waves, Filter, Globe2, Wrench } from "lucide-react";
+import { Building2, Droplets, Flame, Fuel, Pickaxe, Zap, Waves, Filter, Fan, Wrench, Cog } from "lucide-react";
 
 export const RED = "#E8384F";
 export const RED_DARK = "#B92338";
@@ -24,9 +24,9 @@ export const SECTORS = [
 
 export const EXPERTISE = [
   { icon: Filter, title: "Filtration & Separation", text: "Engineered filtration and separation systems built to keep process fluids clean, compliant and running." },
-  { icon: Globe2, title: "Trading Services", text: "Sourcing and supply of specialised industrial equipment from trusted global manufacturers into the Kingdom." },
+  { icon: Fan, title: "HVAC Solutions", text: "Centralized air conditioning, ventilation and cooling solutions for commercial and industrial facilities." },
   { icon: Wrench, title: "Technical Engineering", text: "On-site technical support, commissioning and lifecycle service backed by four decades of plant experience." },
-  { icon: Wrench, title: "Technical Engineering", text: "On-site technical support, commissioning and lifecycle service backed by four decades of plant experience." },
+  { icon: Cog, title: "Rotating Equipment", text: "Industrial pumps, mixers and agitators for reliable fluid transfer and process operations." },
 ];
 
 export const PRODUCTS = [
@@ -279,7 +279,6 @@ export const OFFICES = [
     address: "6524, 20B St. Ar Rakah Al Janubiyah Dist. Postal Code 34226 Al Khobar",
     tel: "+966 13 814 0326",
     fax: "+966 13 858 0202",
-    linkedin: "https://www.linkedin.com/company/sti-sauditechnicindustries/",
   },
   {
     city: "Riyadh Office",
@@ -296,6 +295,8 @@ export const OFFICES = [
     fax: "+966 12 691 2761",
   },
 ];
+
+export const LINKEDIN_URL = "https://www.linkedin.com/company/sti-sauditechnicindustries/";
 
 export function useReveal() {
   const ref = useRef(null);

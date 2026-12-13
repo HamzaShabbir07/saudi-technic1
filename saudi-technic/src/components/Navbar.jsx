@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { Logo } from "./Shared";
-import { NAV, INK, PAPER, RED_DARK } from "./shared-data";
+import { NAV, INK, PAPER, RED_DARK, LINKEDIN_URL } from "./shared-data";
 
 export default function Navbar({ page, setPage }) {
   const [scrolled, setScrolled] = useState(false);
@@ -37,9 +37,9 @@ style={{
     : "none",
 }}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-24">
         <button onClick={() => go("Home")} aria-label="Go to home">
-          <Logo />
+          <Logo className="h-24" />
         </button>
 
         <nav className="hidden md:flex items-center gap-4 lg:gap-8">
@@ -55,13 +55,26 @@ style={{
           ))}
         </nav>
 
-        <div className="hidden md:block flex-shrink-0">
+        <div className="hidden md:flex flex-shrink-0 items-center gap-2">
           <button
             onClick={() => go("Contact Us")}
             className="sti-btn-primary text-white text-[13px] lg:text-[14px] font-700 px-5 lg:px-6 py-3 rounded-full inline-flex items-center gap-2 whitespace-nowrap"
           >
             Request a Quote <ArrowRight size={16} />
           </button>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit us on LinkedIn"
+            title="LinkedIn"
+            className="p-3 rounded-full hover:bg-black/5"
+            style={{ color: INK }}
+          >
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-[4px] bg-[#0A66C2] text-[16px] font-700 leading-none text-white">
+              in
+            </span>
+          </a>
         </div>
 
         <button className="md:hidden p-2 rounded-xl sti-btn-ghost" onClick={() => setOpen(!open)} aria-label="Toggle menu">
@@ -90,8 +103,8 @@ style={{
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between px-6 h-20 flex-shrink-0" style={{ borderBottom: "1px solid rgba(24,26,32,0.07)" }}>
-            <Logo />
+          <div className="flex items-center justify-between px-6 h-24 flex-shrink-0" style={{ borderBottom: "1px solid rgba(24,26,32,0.07)" }}>
+            <Logo className="h-24" />
             <button className="p-2 rounded-xl sti-btn-ghost" onClick={() => setOpen(false)} aria-label="Close menu">
               <X size={22} />
             </button>
@@ -121,6 +134,19 @@ style={{
             <button onClick={() => go("Contact Us")} className="sti-btn-primary w-full text-white font-700 px-6 py-4 rounded-full inline-flex items-center justify-center gap-2">
               Request a Quote <ArrowRight size={16} />
             </button>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit us on LinkedIn"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 py-2 font-600"
+              style={{ color: INK }}
+            >
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-[4px] bg-[#0A66C2] text-[16px] font-700 leading-none text-white">
+                in
+              </span>
+              LinkedIn
+            </a>
           </div>
         </div>
       </div>

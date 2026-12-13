@@ -110,8 +110,8 @@ export default function Home({ setPage }) {
             {EXPERTISE.map((e, i) => (
               <Reveal key={`${e.title}-${i}`} delay={i * 120}>
                 <div className="sti-card p-8 h-full" style={{ background: "white", border: "1px solid rgba(24,26,32,0.06)" }}>
-                  <div className="sti-icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ background: i === 1 ? YELLOW : `linear-gradient(135deg, ${RED}, ${RED_DARK})` }}>
-                    <e.icon size={24} color={i === 1 ? INK : "white"} />
+                  <div className="sti-icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ background: i === 1 || i === 3 ? YELLOW : `linear-gradient(135deg, ${RED}, ${RED_DARK})` }}>
+                    <e.icon size={24} color={i === 1 || i === 3 ? INK : "white"} />
                   </div>
                   <h3 className="font-display font-700 text-lg mb-2.5">{e.title}</h3>
                   <p className="text-[14px] leading-relaxed" style={{ color: SLATE }}>{e.text}</p>
